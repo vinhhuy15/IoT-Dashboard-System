@@ -13,10 +13,32 @@ const firebaseConfig = {
     measurementId: 'G-LMQ5TXWQ18'
 };
 
+// The Groq key is never stored in the repo. Each user pastes their own key once;
+// it is kept in this browser's localStorage only.
+const GROQ_KEY_STORAGE = 'smartcity_groq_api_key';
 const groqConfig = {
-    apiKey: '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',
-    model: 'llama-3.1-70b-versatile'
+    model: 'openai/gpt-oss-120b'
 };
+
+function getGroqApiKey() {
+    let key = '';
+    try {
+        key = localStorage.getItem(GROQ_KEY_STORAGE) || '';
+    } catch (_) {
+        key = '';
+    }
+    if (!key) {
+        key = (window.prompt('Paste your Groq API key to enable the AI assistant (stored in this browser only):') || '').trim();
+        if (key) {
+            try {
+                localStorage.setItem(GROQ_KEY_STORAGE, key);
+            } catch (_) {
+                /* storage unavailable: use the key for this session only */
+            }
+        }
+    }
+    return key;
+}
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
@@ -948,11 +970,16 @@ function buildAssistantSystemPrompt() {
 }
 
 async function requestAssistantReply(question) {
+    const apiKey = getGroqApiKey();
+    if (!apiKey) {
+        return '';
+    }
+
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${groqConfig.apiKey}`
+            Authorization: `Bearer ${apiKey}`
         },
         body: JSON.stringify({
             model: groqConfig.model,
@@ -962,9 +989,18 @@ async function requestAssistantReply(question) {
                 { role: 'user', content: question }
             ],
             temperature: 0.7,
-            max_tokens: 220
+            max_tokens: 400,
+            reasoning_effort: 'low'
         })
     });
+
+    if (response.status === 401) {
+        try {
+            localStorage.removeItem(GROQ_KEY_STORAGE);
+        } catch (_) {
+            /* ignore */
+        }
+    }
 
     if (!response.ok) {
         const errorText = await response.text();

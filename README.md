@@ -55,7 +55,7 @@ Click the badge above or watch directly: [Smart City Dashboard - Demo Video](htt
 - Admin-only controls: only authenticated users can toggle devices and switch modes
 
 ### AI Chatbot Assistant
-- Built-in chatbot powered by Groq API (LLaMA 3.1 70B Versatile)
+- Built-in chatbot using the Groq API (`openai/gpt-oss-120b`)
 - Context-aware responses based on real-time sensor data
 - Handles both dashboard-related queries and general conversation
 - Quick suggestion chips for common queries
@@ -114,7 +114,7 @@ Click the badge above or watch directly: [Smart City Dashboard - Demo Video](htt
 | Actuators | LED, Relay Module |
 | Database | Firebase Realtime Database |
 | Authentication | Firebase Auth, face-api.js (TinyFaceDetector, FaceLandmark68, FaceRecognition) |
-| AI Chatbot | Groq API - LLaMA 3.1 70B Versatile |
+| AI Chatbot | Groq API (`openai/gpt-oss-120b`) |
 | Charts | Chart.js |
 | Frontend | HTML5, CSS3, JavaScript (ES Modules) |
 | Fonts | Inter, Space Grotesk, Anton (Google Fonts) |
@@ -122,7 +122,7 @@ Click the badge above or watch directly: [Smart City Dashboard - Demo Video](htt
 ## Project Structure
 
 ```
-project-iot-final/
+IoT-Dashboard-System/
 ├── index.html                    # Main dashboard page
 ├── script.js                     # Frontend logic (Firebase, Face ID, AI, Charts)
 ├── styles.css                    # Stylesheet (neo-brutalism theme)
@@ -138,7 +138,8 @@ project-iot-final/
 │   ├── platformio.ini            # PlatformIO configuration
 │   └── src/
 │       └── main.cpp              # ESP32 embedded code
-├── report.pdf                      # Project report (term paper)
+├── report.pdf                    # Project report (term paper)
+├── .env.example                  # List of config values used by the project
 ├── README.md
 ├── LICENSE
 └── CONTRIBUTING.md
@@ -151,7 +152,7 @@ project-iot-final/
 - [Node.js](https://nodejs.org/) (optional, for running a local server)
 - [PlatformIO CLI](https://platformio.org/install/cli) (for building ESP32 firmware)
 - A [Firebase](https://firebase.google.com/) account (pre-configured in the project)
-- A [Groq](https://console.groq.com/) API key (pre-configured in the project)
+- A [Groq](https://console.groq.com/) API key for the chatbot. The key is not in the repo: the dashboard asks for it the first time you send a chat message and keeps it in your browser's localStorage.
 
 ### 1. Run the Hardware Simulation (Wokwi)
 
@@ -165,8 +166,8 @@ Wokwi will automatically compile the firmware from `IOT_WOKWI/` and run the ESP3
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/project-iot-final.git
-cd project-iot-final
+git clone https://github.com/vinhhuy15/IoT-Dashboard-System.git
+cd IoT-Dashboard-System
 
 # Open index.html with Live Server or any HTTP server
 # (The dashboard uses ES Modules and must be served over HTTP — do not open via file://)

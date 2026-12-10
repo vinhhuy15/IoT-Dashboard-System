@@ -29,3 +29,6 @@ npm-debug.log*
 
 # Logs
 *.log
+
+# Editor workspaces
+*.code-workspace
